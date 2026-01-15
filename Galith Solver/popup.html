@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GalithForm AI 4.3</title>
+  <link rel="stylesheet" href="styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="glass-container">
+    <nav class="navbar">
+      <div class="logo">
+        <span class="logo-icon">🩸</span> Galith<span class="highlight">Solver</span> <span
+          style="font-size: 10px; color: var(--secondary-color);">v4.3 Beta</span>
+      </div>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" title="Cambiar Tema">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <button id="settingsBtn" class="icon-btn" title="Configuración">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- UI Principal -->
+    <div id="homeTab" class="tab-content active">
+
+      <div class="status-card">
+        <div class="status-indicator ready" id="connectionStatus"></div>
+        <span id="statusText">System Ready (V4.3 Beta)</span>
+      </div>
+
+      <!-- DASHBOARD (Botones Gigantes) -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+
+        <!-- Google Block -->
+        <div class="platform-block" style="display:flex; flex-direction:column; gap:8px;">
+          <span class="section-title" style="text-align:center;">📝 Google</span>
+          <button id="solveBtn" class="mega-btn" style="flex:1; height: 100%; min-height: 80px;"
+            title="Google Forms: Solver Clásico">
+            <span class="btn-icon">⚡</span>
+            <div class="btn-text">
+              <span class="btn-title">Google Form</span>
+              <span class="btn-subtitle">Solver AI</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Quizizz Block -->
+        <div class="platform-block" style="display:flex; flex-direction:column; gap:8px;">
+          <span class="section-title" style="text-align:center; color:var(--secondary-color);">⚡ Quizizz</span>
+          <button id="solveBtnQuizizz" class="mega-btn"
+            style="flex:1; height: 100%; min-height: 80px; border-color: var(--secondary-color);"
+            title="Quizizz/Wayground: God Mode en Vivo">
+            <span class="btn-icon" style="color:var(--secondary-color);">⚡</span>
+            <div class="btn-text">
+              <span class="btn-title">Quizizz AI</span>
+              <span class="btn-subtitle">God Mode</span>
+            </div>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Settings Rápidas (Personalidad + Toggles) -->
+      <div style="margin-top: 5px; padding-top:5px;">
+
+        <!-- Personalidad -->
+        <div class="control-item" style="display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px;"
+          title="Define cómo se comportará la IA al responder.">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:600; font-size: 11px;">🎭 Personalidad IA</span>
+          </div>
+          <select id="personaSelect" class="glass-input" style="padding: 5px; margin:0;">
+            <option value="expert">🧠 Experto</option>
+            <option value="student">🎓 Estudiante</option>
+            <option value="lazy">😴 Vago</option>
+          </select>
+        </div>
+
+        <!-- Toggles Grid: Widget, Confianza, AutoSubmit -->
+        <div class="controls-grid">
+
+          <div class="control-item">
+            <label class="switch">
+              <input type="checkbox" id="floatingWidgetMode">
+              <span class="slider round"></span>
+            </label>
+            <span>Widget 🕹️</span>
+          </div>
+
+          <div class="control-item">
+            <label class="switch">
+              <input type="checkbox" id="stealthMode">
+              <span class="slider round"></span>
+            </label>
+            <span>Stealth 🥷</span>
+          </div>
+
+          <div class="control-item">
+            <label class="switch">
+              <input type="checkbox" id="tutorMode">
+              <span class="slider round"></span>
+            </label>
+            <span>Modo Tutor 🧠</span>
+          </div>
+
+          <div class="control-item">
+            <label class="switch">
+              <input type="checkbox" id="confidenceMode">
+              <span class="slider round"></span>
+            </label>
+            <span>Confianza %</span>
+          </div>
+
+          <div class="control-item">
+            <label class="switch">
+              <input type="checkbox" id="autoSubmit">
+              <span class="slider round"></span>
+            </label>
+            <span>Auto Submit</span>
+          </div>
+
+        </div>
+
+        <!-- Botones Pie (Export / Panic) -->
+        <div class="control-item" style="margin-top: 10px;">
+          <div style="display:flex; gap:10px; width:100%; justify-content:center;">
+            <button id="exportBtn" class="small-btn" style="background:#52525b; flex:1;"
+              title="Descarga todas las preguntas y respuestas.">📄 Exportar</button>
+            <button id="panicBtn" class="small-btn" style="background:#ef4444; flex:1;" title="[Alt+X] Borra todo.">🚨
+              Pánico</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="terminal-preview" id="miniTerminal" style="margin-top: 15px;">
+        > System v4.3 Ready... Waiting
+      </div>
+    </div>
+
+    <!-- Pestaña Configuración (Overlay) -->
+    <div id="settingsTab" class="tab-content overlay hidden">
+      <div class="overlay-header">
+        <h2>Configuración</h2>
+        <button id="closeSettings" class="close-btn">×</button>
+      </div>
+
+      <div class="settings-section">
+        <h3>🔑 API Key Principal (Gemini)</h3>
+        <input type="password" id="apiKey" class="glass-input" placeholder="Pegar sk-...">
+
+        <h3>🛡️ API Key Respaldo (Opcional)</h3>
+        <p class="desc-text">Se usará si la falla la principal.</p>
+        <input type="password" id="backupKey" class="glass-input" placeholder="Pegar sk- secundaria...">
+
+        <button id="saveKeyBtn" class="small-btn">Guardar Todo</button>
+      </div>
+
+      <div class="settings-section">
+        <h3>📜 Historial de Logs</h3>
+        <div class="logs-container" id="logsContainer">
+          <!-- Logs injected here -->
+        </div>
+        <button id="clearLogsBtn" class="text-btn">Limpiar Historial</button>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>
